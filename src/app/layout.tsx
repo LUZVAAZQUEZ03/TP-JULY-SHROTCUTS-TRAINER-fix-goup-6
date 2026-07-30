@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AppProviders } from "./providers";
+import { RootShell } from "./RootShell";
 
 export const metadata: Metadata = {
   title: "Shortcuts Trainer · Keyboard Shortcuts",
@@ -47,7 +49,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <AppProviders>
+          <RootShell>{children}</RootShell>
+        </AppProviders>
+      </body>
     </html>
   );
 }

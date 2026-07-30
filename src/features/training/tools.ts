@@ -144,3 +144,6 @@ export const TOOL_PATHS = TOOLS.map((t) => t.path);
 export function getTool(key: string): ToolDef | undefined {
   return TOOLS.find((t) => t.key === key);
 }
+export function getToolBySlug(slug: string): ToolDef | undefined {
+  return TOOLS.find((t) => t.path.slice(1) === slug);
+}

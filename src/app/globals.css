@@ -24,3 +24,38 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+/*
+ * Convención del proyecto: dark como base, light como override.
+ * Sin clase en `<html>` → modo oscuro (default).
+ * Con clase `.light` en `<html>` → activa las clases `light:foo`.
+ * La clase la gestiona `useThemeStore` y el script anti-FOUC en layout.tsx.
+ */
+@custom-variant light (&:where(.light, .light *));
+
+html {
+  background-color: #020617;
+}
+html.light {
+  background-color: #f8fafc;
+}
+
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+.light :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline-color: #0284c7;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
