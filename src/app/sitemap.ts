@@ -5,7 +5,7 @@ import { baseUrl } from "./seo";
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  const staticRoutes: MetadataRoute.Sitemap = ["", "/progress", "/windows"].map(
+  const staticRoutes: MetadataRoute.Sitemap = ["", "/progress"].map(
     (path) => ({
       url: `${baseUrl}${path}`,
       lastModified,
