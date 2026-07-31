@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppProviders } from "./providers";
 import { RootShell } from "./RootShell";
+import { baseUrl } from "./seo";
+
+const TITLE = "Shortcuts Trainer · Keyboard Shortcuts";
+const DESCRIPTION =
+  "Learn and master keyboard shortcuts for VS Code, Chrome, and Windows with active practice and smart review.";
 
 export const metadata: Metadata = {
-  title: "Shortcuts Trainer · Keyboard Shortcuts",
-  description:
-    "Learn and master keyboard shortcuts for VS Code, Chrome, and Windows with active practice and smart review.",
+  metadataBase: new URL(baseUrl),
+  title: TITLE,
+  description: DESCRIPTION,
   manifest: "/site.webmanifest",
   icons: {
     icon: [
@@ -16,6 +21,21 @@ export const metadata: Metadata = {
     ],
     shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/",
+    siteName: "Shortcuts Trainer",
+    locale: "en_US",
+    type: "website",
+    images: [{ url: "/og-image.png", alt: "Shortcuts Trainer" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
